@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <!-- Favicon icon -->
+    <link rel="icon" type="image/png" sizes="16x16"
+        th:href="@{/administrator/assets/images/favicon.png}">
+  <title th:text="${title}">Trang quản trị</title>
+  <th:block th:insert="~{administrator/layout/css :: css}"></th:block>
+  
+</head>
+
+<body>
+
+    <!-- ============================================================== -->
+    <!-- Main wrapper - style you can find in pages.scss -->
+    <!-- ============================================================== -->
+    <div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+        
+        <!-- Topbar header - style you can find in pages.scss -->
+        <div th:replace="~{administrator/layout/header :: header}"></div>
+        <!-- End Topbar header -->
+       
+        <!-- Left Sidebar - style you can find in sidebar.scss  -->
+        <div th:replace="~{administrator/layout/left-slide-bar :: left-slide-bar}"></div>
+        <!-- End Left Sidebar - style you can find in sidebar.scss  -->
+        
+        <!-- Page wrapper  -->
+        <!-- ============================================================== -->
+        <div class="page-wrapper">
+            <!-- ============================================================== -->
+            <!-- Bread crumb and right sidebar toggle -->
+            <!-- ============================================================== -->
+            <div class="page-breadcrumb">
+                <div class="row">
+                    <div class="col-7 align-self-center">
+                        <h2 class="page-title text-truncate text-dark font-weight-medium mb-1">Add Role</h2>
+                        <label th:if="${saveError}" th:text="'Could not save user'"></label>
+                    </div>
+                </div>
+            </div>
+            <!-- ============================================================== -->
+            <!-- End Bread crumb and right sidebar toggle -->
+            <!-- ============================================================== -->
+            <!-- ============================================================== -->
+            <!-- Container fluid  -->
+            <!-- ============================================================== -->
+            <div class="container-fluid">
+                <!-- ============================================================== -->
+                <!-- Start Page Content -->
+                <!-- ============================================================== -->
+                <!-- basic table -->
+				   <div class="container mt-4">
+					    <div class="row justify-content-center">
+					        <div class="col-md-8">
+					
+					            <div class="card shadow">
+					                <div class="card-header bg-primary text-white">
+					                    <h5 class="mb-0">Thêm quyền (Role)</h5>
+					                </div>
+					
+					                <div class="card-body">
+					                    <form th:action="@{/admin/role/add/save}"
+					                          th:object="${roleDto}"
+					                          method="post">
+					
+					                        <!-- Name -->
+					                        <div class="mb-3">
+					                            <label class="form-label">
+					                                Tên quyền <span class="text-danger">*</span>
+					                            </label>
+					                            <input type="text"
+					                                   class="form-control"
+					                                   th:field="*{name}"
+					                                   placeholder="VD: ROLE_ADMIN">
+					                            <small class="text-danger"
+					                                   th:errors="*{name}"></small>
+					                        </div>
+					
+					                        <!-- Description -->
+					                        <div class="mb-3">
+					                            <label class="form-label">Mô tả</label>
+					                            <textarea class="form-control"
+					                                      rows="3"
+					                                      th:field="*{description}"
+					                                      placeholder="Mô tả quyền"></textarea>
+					                        </div>
+					
+					                        <!-- Create Date -->
+					                        <div class="mb-3">
+					                            <label class="form-label">Ngày tạo</label>
+					                            <input type="date"
+					                                   class="form-control"
+					                                   th:field="*{createDate}">
+					                        </div>
+					                        <div class="row">
+						                       <div class="col-md-6">
+												 <div class="form-group mb-4">
+								                     <label for="createById">Create by</label>
+								                         <select th:field="*{createById}" class="form-control" id="categoryId">
+								                             <option th:value="0" th:text="'--Select user--'"></option>
+								                             <option th:each="user : ${listUsers}" th:value="${user.id}" th:text="${user.username}"></option>
+								                         </select>
+					                            </div>
+					                                <p th:if="${#fields.hasErrors('createById')}"
+														th:errorclass="text-danger"
+														th:errors="*{createById}">
+													</p>
+						                        </div>
+										
+												<div class="col-md-6">
+													<div class="form-group mb-4">
+								                           <label for="category">Update by</label>
+								                               <select th:field="*{updateById}" class="form-control" 
+								                                      id="updateById" disabled="disabled">
+								                                      <option th:value="0" th:text="'--Select user--'"></option>
+								                                      <option th:each="user : ${listUsers}" th:value="${user.id}" th:text="${user.username}"></option>
+								                               </select>
+					                                </div>
+					                                        <p th:if="${#fields.hasErrors('updateById')}"
+																			th:errorclass="text-danger"
+																			th:errors="*{updateById}">
+															</p>
+						                        </div>
+					                        </div>
+					                        <!-- Status -->
+					                        <div class="form-check mb-3">
+					                            <input class="form-check-input"
+					                                   type="checkbox"
+					                                   th:field="*{status}">
+					                            <label class="form-check-label">
+					                                Kích hoạt
+					                            </label>
+					                        </div>
+					
+					                        <!-- Buttons -->
+					                        <div class="text-end">
+					                            <button type="submit" class="btn btn-success">
+					                                Lưu
+					                            </button>
+					                            <a th:href="@{/admin/role}"
+					                               class="btn btn-secondary">
+					                                Hủy
+					                            </a>
+					                        </div>
+					
+					                    </form>
+					                </div>
+					            </div>
+					
+					        </div>
+					    </div>
+              </div>
+				   
+               	
+            <!-- ============================================================== -->
+            <!-- End Container fluid  -->
+            <!-- ============================================================== -->
+            <!-- ============================================================== -->
+            <!-- footer -->
+            <!-- ============================================================== -->
+            <div th:replace="~{administrator/layout/footer :: footer}"></div>
+            <!-- ============================================================== -->
+            <!-- End footer -->
+            <!-- ============================================================== -->
+        </div>
+        <!-- ============================================================== -->
+        <!-- End Page wrapper  -->
+        <!-- ============================================================== -->
+    </div>
+    <!-- ============================================================== -->
+    <!-- End Wrapper -->
+    <!-- ============================================================== -->
+    <!-- End Wrapper -->
+    <!-- ============================================================== -->
+	<!-- Slider js: All Jquery-->
+    <div th:replace="~{administrator/layout/js :: js}"></div>
+</body>
+
+</html>
